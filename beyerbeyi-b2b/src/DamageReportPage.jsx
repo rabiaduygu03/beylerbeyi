@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-export default function DamageReportPage({ products }) {
-  const [reports, setReports] = useState([]);
+export default function DamageReportPage({ products, reports = [], fetchDamageReports, token, API_URL }) {
   const [formData, setFormData] = useState({
     productId: '',
     quantity: '',
@@ -31,25 +30,39 @@ export default function DamageReportPage({ products }) {
       return;
     }
 
-    const product = products?.find((p) => p.id.toString() === formData.productId) || { name: 'Bilinmeyen Ürün' };
-
-    const newReport = {
-      id: `REP-${Math.floor(10000 + Math.random() * 90000)}`,
-      date: new Date().toISOString(),
-      productName: product.name,
-      quantity: formData.quantity,
-      reason: formData.reason,
-      status: 'Bekliyor',
-    };
-
-    setReports([newReport, ...reports]);
-    setFormData({
-      productId: '',
-      quantity: '',
-      reason: 'Nakliye Hasarı',
-      notes: '',
-      imageName: ''
-    });
+    fetch(`${API_URL}/damageReports`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        productId: parseInt(formData.productId, 10),
+        quantity: parseInt(formData.quantity, 10),
+        reason: formData.reason,
+        notes: formData.notes || null,
+        imageName: formData.imageName || null
+      })
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Hasar bildirimi gönderilemedi.');
+        return res.json();
+      })
+      .then(() => {
+        alert('Hasar bildirimi başarıyla oluşturuldu.');
+        if (fetchDamageReports) fetchDamageReports();
+        setFormData({
+          productId: '',
+          quantity: '',
+          reason: 'Nakliye Hasarı',
+          notes: '',
+          imageName: ''
+        });
+      })
+      .catch((err) => {
+        console.error(err);
+        alert(err.message || 'Hasar bildirimi gönderilirken bir hata oluştu.');
+      });
   };
 
   const formatDate = (isoString) => {

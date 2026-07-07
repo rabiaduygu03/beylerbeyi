@@ -14,6 +14,9 @@ public class Product
     [Column("category")]
     public string Category { get; set; } = string.Empty;
 
+    [Column("extra_id")]
+    public int ExtraId { get; set; }
+
     [Column("price")]
     public decimal Price { get; set; }
 

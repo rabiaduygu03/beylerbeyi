@@ -134,3 +134,9 @@ C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\refint\Beylerbe
 C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\BeylerbeyiAPI.pdb
 C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\BeylerbeyiAPI.genruntimeconfig.cache
 C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\ref\BeylerbeyiAPI.dll
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\BeylerbeyiAPI.sourcelink.json
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\bin\Debug\net9.0\BeylerbeyiAPI.staticwebassets.runtime.json
+C:\Users\rabia\Desktop\beylerbeyi\BeylerbeyiAPI\obj\Debug\net9.0\compressed\3so82kf5sd-hf5x2ymqk6.gz
