@@ -47,8 +47,16 @@ export const placeholderImageByCategory = {
 };
 
 export const getProductCardImage = (product) => {
-  if (product.imageUrl) return product.imageUrl;
-  if (product.ImageUrl) return product.ImageUrl;
+  const img = product.imageUrl || product.ImageUrl;
+  if (img) {
+    if (img.startsWith('/')) {
+      const apiBase = import.meta.env.VITE_API_URL
+        ? import.meta.env.VITE_API_URL.replace('/api', '')
+        : 'http://localhost:5136';
+      return `${apiBase}${img}`;
+    }
+    return img;
+  }
 
   const mapped = productImageByName[product.name];
   if (mapped) return mapped;

@@ -1,7 +1,11 @@
-using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BeylerbeyiAPI.Models;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace BeylerbeyiAPI.Controllers;
 
@@ -22,6 +26,32 @@ public class ProductsController : ControllerBase
     {
 
         return Ok(await _db.Products.Select(x => new ProductDto(x.Id, x.Name, x.Category, x.Price, x.Stock, x.Description, x.Unit, x.ImageUrl, x.ExtraId)).ToListAsync());
+    }
+
+    [HttpPost("upload")]
+    public async Task<IActionResult> UploadProductImage([FromForm] IFormFile file)
+    {
+        if (file == null || file.Length == 0)
+        {
+            return BadRequest("Lütfen geçerli bir dosya yükleyin.");
+        }
+
+        var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+        if (!Directory.Exists(uploadsFolder))
+        {
+            Directory.CreateDirectory(uploadsFolder);
+        }
+
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+        var filePath = Path.Combine(uploadsFolder, fileName);
+
+        using (var stream = new FileStream(filePath, FileMode.Create))
+        {
+            await file.CopyToAsync(stream);
+        }
+
+        var imageUrl = $"/uploads/{fileName}";
+        return Ok(new { imageUrl });
     }
 
     [HttpPost]

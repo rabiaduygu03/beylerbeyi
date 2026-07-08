@@ -341,15 +341,48 @@ export default function AdminPage({
 
               <div>
                 <label className="block text-xs font-bold text-neutral-500 uppercase tracking-wider mb-1">
-                  Görsel URL
+                  Ürün Görseli (Dosya Yükle)
                 </label>
                 <input
-                  type="url"
-                  placeholder="https://images.io/resim.jpg"
-                  value={formData.imageUrl}
-                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className="w-full h-10 rounded border border-neutral-300 bg-neutral-50 px-3 font-normal outline-none transition focus:border-red-600 focus:bg-white"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files[0]) {
+                      const file = e.target.files[0];
+                      const uploadData = new FormData();
+                      uploadData.append('file', file);
+
+                      const toastId = toast.loading('Görsel sunucuya yükleniyor...');
+                      fetch(`${API_URL}/products/upload`, {
+                        method: 'POST',
+                        headers: {
+                          Authorization: `Bearer ${token}`,
+                        },
+                        body: uploadData,
+                      })
+                        .then((res) => {
+                          toast.dismiss(toastId);
+                          if (!res.ok) throw new Error('Resim yüklenemedi.');
+                          return res.json();
+                        })
+                        .then((data) => {
+                          toast.success('Görsel başarıyla yüklendi!');
+                          setFormData((prev) => ({ ...prev, imageUrl: data.imageUrl }));
+                        })
+                        .catch((err) => {
+                          toast.dismiss(toastId);
+                          console.error(err);
+                          toast.error('Görsel yüklenirken bir hata oluştu.');
+                        });
+                    }
+                  }}
+                  className="w-full h-10 rounded border border-neutral-300 bg-neutral-50 px-3 font-normal outline-none transition focus:border-red-600 focus:bg-white pt-1.5"
                 />
+                {formData.imageUrl && (
+                  <p className="mt-1 text-xs text-neutral-500 truncate">
+                    Yüklenen Görsel: <span className="font-semibold">{formData.imageUrl}</span>
+                  </p>
+                )}
               </div>
 
               <button

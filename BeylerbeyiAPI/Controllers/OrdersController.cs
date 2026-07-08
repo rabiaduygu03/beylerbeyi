@@ -96,12 +96,6 @@ public class OrdersController : ControllerBase
     }
 }
 
-public class CreateOrderRequest
-{
-    public decimal TotalAmount { get; set; }
-    public List<CreateOrderItemRequest> Items { get; set; } = new();
-}
-
 public class CreateOrderItemRequest
 {
     public int ProductId { get; set; }

@@ -96,6 +96,49 @@ namespace BeylerbeyiAPI.Migrations
                     b.ToTable("damage_reports");
                 });
 
+            modelBuilder.Entity("BeylerbeyiAPI.Models.Invoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("invoice_date");
+
+                    b.Property<string>("InvoiceNo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("invoice_no");
+
+                    b.Property<string>("InvoiceOwner")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("invoice_owner");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("order_id");
+
+                    b.Property<string>("PaymentMethod")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("payment_method");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("numeric")
+                        .HasColumnName("total_amount");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("invoices");
+                });
+
             modelBuilder.Entity("BeylerbeyiAPI.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -219,6 +262,17 @@ namespace BeylerbeyiAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("BeylerbeyiAPI.Models.Invoice", b =>
+                {
+                    b.HasOne("BeylerbeyiAPI.Models.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("BeylerbeyiAPI.Models.OrderItem", b =>

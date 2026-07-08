@@ -3,13 +3,15 @@ import { Toaster, toast } from 'react-hot-toast';
 
 import B2BCampaignSlider from './components/B2BCampaignSlider';
 import B2BAnnouncementPopup from './components/B2BAnnouncementPopup';
-import DamageReportPage from './DamageReportPage';
+import DamageReportPage from './components/DamageReportPage';
 import BrandMark from './components/BrandMark';
 import CatalogPage from './components/CatalogPage';
 import CheckoutPage from './components/CheckoutPage';
 import OrdersPage from './components/OrdersPage';
 import AdminPage from './components/AdminPage';
 import CariDashboardPage from './components/CariDashboardPage';
+import LoginPage from './components/LoginPage';
+import Navbar from './components/Navbar';
 
 import { formatCurrency } from './utils/formatters';
 import { restaurantImages } from './constants/images';
@@ -75,6 +77,12 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+
+  useEffect(() => {
+    if (token && window.location.pathname === '/login') {
+      window.history.replaceState({}, '', '/');
+    }
+  }, [token]);
 
   useEffect(() => {
     const IDLE_MS = 15 * 60 * 1000; // 15 dakika
@@ -261,6 +269,7 @@ function App() {
         localStorage.setItem('token', data.token);
         setToken(data.token);
         setPassword('');
+        window.history.replaceState({}, '', '/');
       })
       .catch((err) => setErrorMessage(err.message))
       .finally(() => setIsLoading(false));
@@ -273,6 +282,7 @@ function App() {
     setCart([]);
     setEditingOrderId(null);
     setActivePage('catalog');
+    window.history.replaceState({}, '', '/login');
   };
 
   const addToCart = (product, quantityToAdd = 1) => {
@@ -403,90 +413,15 @@ function App() {
 
   if (!token) {
     return (
-      <main className="min-h-screen bg-[#fff7f2] text-[#111111]">
-        <section className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative flex min-h-[360px] items-end overflow-hidden bg-[#111111] px-8 py-10 text-white lg:min-h-screen lg:px-14">
-            <img
-              src={restaurantImages.hero}
-              alt="Tatlı sunumu"
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,17,17,0.95),rgba(17,17,17,0.6))]" />
-            <div className="relative max-w-xl">
-              <div className="mb-7 inline-flex rounded-full bg-white/95 p-3 text-[#111111] shadow-lg">
-                <BrandMark />
-              </div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-red-200">
-                Beylerbeyi Profiterol
-              </p>
-
-              <h1 className="text-4xl font-black leading-tight sm:text-5xl">
-                Tatlı siparişlerini hızlı, temiz ve düzenli yönet.
-              </h1>
-              <p className="mt-4 max-w-lg text-base leading-7 text-white/85">
-                Ürünleri keşfet, sepete ekle, siparişi onayla ve satış raporlarını
-                tek ekranda takip et.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center px-5 py-10">
-            <form
-              onSubmit={handleLogin}
-              className="w-full max-w-[420px] rounded-2xl border border-neutral-200 bg-white p-7 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
-            >
-              <div className="mb-7">
-                <p className="text-sm font-semibold text-red-600">Güvenli giriş</p>
-                <h2 className="mt-2 text-2xl font-black text-[#111111]">
-                  Müşteri ve yönetim paneli
-                </h2>
-              </div>
-
-              <label className="mb-4 block">
-                <span className="mb-2 block text-sm font-semibold text-neutral-700">
-                  Kullanıcı adı
-                </span>
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="h-12 w-full rounded-md border border-neutral-300 px-4 text-sm outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
-                  placeholder="rabia"
-                />
-              </label>
-
-              <label className="mb-5 block">
-                <span className="mb-2 block text-sm font-semibold text-neutral-700">
-                  Şifre
-                </span>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 w-full rounded-md border border-neutral-300 px-4 text-sm outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
-                  placeholder="123456"
-                />
-              </label>
-
-              {errorMessage && (
-                <p className="mb-4 rounded-md bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
-                  {errorMessage}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="h-12 w-full rounded-md bg-red-600 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-neutral-400"
-              >
-                {isLoading ? 'Kontrol ediliyor' : 'Giriş yap'}
-              </button>
-            </form>
-          </div>
-        </section>
-      </main>
+      <LoginPage
+        username={username}
+        setUsername={setUsername}
+        password={password}
+        setPassword={setPassword}
+        handleLogin={handleLogin}
+        isLoading={isLoading}
+        errorMessage={errorMessage}
+      />
     );
   }
 
@@ -496,51 +431,12 @@ function App() {
         duration: 2500,
         style: { background: '#166534', color: '#fff' },
       }} />
-      <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div 
-            onClick={() => {
-              console.log('Logo clicked! Navigating to catalog...');
-              setActivePage('catalog');
-            }} 
-            className="cursor-pointer select-none hover:opacity-80 active:opacity-70 transition-opacity"
-          >
-            <BrandMark onClick={() => setActivePage('catalog')} />
-          </div>
-
-          <nav className="flex flex-wrap items-center gap-2">
-            {[
-              ['catalog', 'Katalog'],
-              ['cari', 'Cari Hareketler'],
-              ['orders', 'Siparişler'],
-              ['damage-report', 'Hasar Bildirimi'],
-              ['admin', 'Yönetim'],
-            ].map(([page, label]) => {
-              if (page === 'admin' && !isAdmin) return null;
-
-              return (
-                <button
-                  key={page}
-                  onClick={() => setActivePage(page)}
-                  className={`h-10 rounded-md px-4 text-sm font-bold transition ${
-                    activePage === page
-                      ? 'bg-neutral-950 text-white'
-                      : 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-            <button
-              onClick={handleLogout}
-              className="h-10 rounded-md border border-neutral-300 px-4 text-sm font-bold text-neutral-700 transition hover:bg-neutral-100"
-            >
-              Çıkış
-            </button>
-          </nav>
-        </div>
-      </header>
+      <Navbar
+        activePage={activePage}
+        setActivePage={setActivePage}
+        isAdmin={isAdmin}
+        handleLogout={handleLogout}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-6">
         <B2BAnnouncementPopup variant="auto" />
