@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: beylerbeyi-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: Beylerbeyiprofiterol
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: duygu123
+    ports:
+      - "5432:5432"
+    volumes:
+      - beylerbeyi-db-data:/var/lib/postgresql/data
+
+  backend-api:
+    build:
+      context: ./BeylerBeyiBackend
+      dockerfile: Dockerfile
+    container_name: beylerbeyi-backend-api
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres-db;Port=5432;Database=Beylerbeyiprofiterol;Username=postgres;Password=duygu123
+    ports:
+      - "5136:8080"
+    volumes:
+      - backend-uploads:/app/wwwroot/uploads
+    depends_on:
+      - postgres-db
+
+  frontend-app:
+    build:
+      context: ./beyerbeyi-b2b
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:5136/api
+    container_name: beylerbeyi-frontend-app
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend-api
+
+volumes:
+  beylerbeyi-db-data:
+  backend-uploads:

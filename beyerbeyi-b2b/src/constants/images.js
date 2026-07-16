@@ -1,49 +1,31 @@
 export const restaurantImages = {
-  hero: 'https://images.deliveryhero.io/image/fd-tr/LH/qgfy-hero.jpg?width=900&height=675&quality=75',
-  listing:
-    'https://images.deliveryhero.io/image/fd-tr/LH/qgfy-listing.jpg?width=900&height=675&quality=75',
+  hero: '/images/hero.png',
+  listing: '/images/hero.png',
   logo: 'https://images.deliveryhero.io/image/fd-tr/tr-logos/cx9kk-logo.jpg?width=240&height=240',
-  fallbackProduct: '/src/assets/product-fallback.jpg',
+  fallbackProduct: '/images/profiterol.png',
 };
 
 export const productImageByName = {
-  'Klasik Profiterol (500 gr.)':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000344445.jpg',
-  'Klasik Profiterol (750 gr.)':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000344445.jpg',
-  'Klasik Profiterol (1 kg.)':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000344445.jpg',
-  'Antep Fıstıklı Profiterol':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000542312.jpg',
-  'Klasik Çikolatalı Ekler':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000344450.jpg',
-  'Karamelli Trileçe':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000298814.jpg',
-  'Güveçte Fırın Sütlaç':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000155662.jpg',
-  'Bask Cheesecake':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000612445.jpg',
-  'Sizdirmaz Profiterol Kabi':
-    'https://cdn.dsmcdn.com/ty414/product/media/images/20220430/16/100147634/464871032/1/1_org_zoom.jpg',
-  'Beylerbeyi Baskili Tasima Poseti':
-    'https://ideacdn.net/idea/cw/86/myassets/products/847/beyaz-kraft-kagit-canta-1.jpg',
-  'Karton Dis Paket Kutusu':
-    'https://www.ambalajcim.com.tr/Resimler/Urunler/40X30X30-KARTON-KOLI-164_1.jpg',
-  'Kagit Kasik ve Pecete Seti':
-    'https://cdn.dsmcdn.com/ty511/product/media/images/20220818/14/161821035/545731835/1/1_org_zoom.jpg',
-  'Soguk Zincir Tasima Cantasi':
-    'https://cdn.dsmcdn.com/ty814/product/media/images/20230405/11/319597787/901030050/1/1_org_zoom.jpg',
-  'Beylerbeyi Urun Etiketi':
-    'https://www.odakbarkod.com/wp-content/uploads/2019/04/Bask%C4%B1l%C4%B1-Karton-Etiket.jpg',
+  'Klasik Profiterol (500 gr.)': '/images/profiterol.png',
+  'Klasik Profiterol (750 gr.)': '/images/profiterol.png',
+  'Klasik Profiterol (1 kg.)': '/images/profiterol.png',
+  'Antep Fıstıklı Profiterol': '/images/profiterol.png',
+  'Klasik Çikolatalı Ekler': '/images/ekler.png',
+  'Karamelli Trileçe': '/images/trilece.png',
+  'Güveçte Fırın Sütlaç': '/images/sutlac.png',
+  'Bask Cheesecake': '/images/cheesecake.png',
+  'Sizdirmaz Profiterol Kabi': '/images/packaging.png',
+  'Beylerbeyi Baskili Tasima Poseti': '/images/packaging.png',
+  'Karton Dis Paket Kutusu': '/images/packaging.png',
+  'Kagit Kasik ve Pecete Seti': '/images/packaging.png',
+  'Soguk Zincir Tasima Cantasi': '/images/packaging.png',
+  'Beylerbeyi Urun Etiketi': '/images/packaging.png',
 };
 
 export const placeholderImageByCategory = {
-  Profiterol:
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000344445.jpg',
-  'Sutlu Tatli':
-    'https://images.deliveryhero.io/image/fd-tr/Products/1000612445.jpg',
-  'Bayi Malzemesi':
-    'https://cdn.pixabay.com/photo/2017/08/13/18/43/box-2638166_1280.png',
+  Profiterol: '/images/profiterol.png',
+  'Sutlu Tatli': '/images/sutlac.png',
+  'Bayi Malzemesi': '/images/packaging.png',
 };
 
 export const getProductCardImage = (product) => {
